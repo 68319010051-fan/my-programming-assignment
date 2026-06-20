@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIZZA Hat Yai | พิซซ่าเตาถ่านพรีเมียม</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #C5A059;
+            --dark-surface: #121212;
+            --glass: rgba(255, 255, 255, 0.05);
+            --pizza-red: #E74C3C;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        .navbar {
+            background: rgba(0, 0, 0, 0.9) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 0;
+            z-index: 1000;
+        }
+        .navbar-brand { 
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold) !important;
+            font-weight: 700;
+        }
+        .nav-link { cursor: pointer; color: #fff !important; transition: 0.3s; }
+        .nav-link:hover, .nav-link.active { color: var(--gold) !important; }
+
+       
+        .page-content { display: none; padding: 100px 0; flex: 1; }
+        .page-content.active { display: block; animation: fadeIn 0.6s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        
+        .hero-split { min-height: 80vh; display: flex; align-items: center; }
+
+        .menu-card-modern {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 25px;
+            transition: 0.4s;
+            height: 100%;
+        }
+        .menu-card-modern:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+        }
+        .menu-img { border-radius: 20px; width: 100%; height: 220px; object-fit: cover; margin-bottom: 20px; }
+
+        
+        #cart-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 2000; backdrop-filter: blur(5px);
+        }
+
+       
+        .btn-gold {
+            background: var(--gold); color: #000; font-weight: bold; border-radius: 50px;
+            padding: 10px 25px; border: none; transition: 0.3s;
+        }
+        .btn-gold:hover { background: #fff; transform: scale(1.05); }
+        
+        .rule-box { border-left: 3px solid var(--gold); padding-left: 20px; margin-bottom: 25px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" onclick="showPage('home')">Hat Yai</a>
+            <div class="d-flex align-items-center order-lg-last">
+                <button class="btn btn-outline-warning position-relative ms-3" onclick="toggleCart()">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                </button>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" onclick="showPage('home')">หน้าแรก</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('menu')">เมนูสั่งอาหาร</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('contact')">ติดต่อร้าน</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('privacy')">ระเบียบร้าน</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="home" class="page-content active">
+        <div class="hero-split container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h6 class="text-uppercase text-warning mb-3" style="letter-spacing: 3px;">The Best Wood-Fired Pizza</h6>
+                    <h1 class="display-3 fw-bold mb-4" style="font-family: 'Playfair Display', serif;">พิซซ่าสไตล์หาดใหญ่ <br><span style="color:var(--gold)">รสชาติหาดใหญ่</span></h1>
+                    <p class="lead text-secondary mb-5">เราอบพิซซ่าด้วยเตาถ่านแบบดั้งเดิม เพื่อกลิ่นหอมและแป้งที่นุ่มหนึบที่เป็นเอกลักษณ์เฉพาะตัว</p>
+                    <button class="btn btn-gold px-5 py-3" onclick="showPage('menu')">สั่งอาหารตอนนี้</button>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800" class="img-fluid rounded-circle shadow-lg border border-warning p-2" alt="Hero Pizza">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="menu" class="page-content">
+        <div class="container text-center">
+            <h2 class="display-5 mb-5" style="font-family: 'Playfair Display', serif;">Menu</h2>
+            <div class="row g-4 text-start">
+                <div class="col-md-4">
+                    <div class="menu-card-modern">
+                        <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=500" class="menu-img">
+                        <h4>Truffle Cheese</h4>
+                        <p class="text-secondary">ซอสครีมทรัฟเฟิลเข้มข้น มอสซาเรลล่า และเห็ดแชมปิญอง</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="text-warning mb-0">฿450</h5>
+                            <button class="btn btn-gold btn-sm" onclick="addToCart('Truffle Cheese', 450)">สั่งซื้อ</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="menu-card-modern">
+                        <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?w=500" class="menu-img">
+                        <h4>Parma Rocket</h4>
+                        <p class="text-secondary">พาร์ม่าแฮมเกรดพรีเมียม ผักร็อกเก็ต และพาร์เมซานชีส</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="text-warning mb-0">฿520</h5>
+                            <button class="btn btn-gold btn-sm" onclick="addToCart('Parma Rocket', 520)">สั่งซื้อ</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="menu-card-modern">
+                        <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=500" class="menu-img">
+                        <h4>Margherita</h4>
+                        <p class="text-secondary">สูตรต้นตำรับจากนาโปลี มะเขือเทศสด โหระพาอิตาลี</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="text-warning mb-0">฿290</h5>
+                            <button class="btn btn-gold btn-sm" onclick="addToCart('Margherita', 290)">สั่งซื้อ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="page-content">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="menu-card-modern text-center p-5">
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300" class="rounded-circle mb-4 border border-warning p-2" style="width:180px; height:180px; object-fit:cover;">
+                        <h2 style="font-family: 'Playfair Display', serif;">เชฟ สเตฟาน</h2>
+                        <p class="text-warning mb-5 text-uppercase" style="letter-spacing: 2px;">Founder & Executive Chef</p>
+                        <div class="row text-start g-4">
+                            <div class="col-md-6">
+                                <div class="p-3 bg-dark rounded-3">
+                                    <i class="fas fa-phone text-warning mb-2"></i>
+                                    <h6>เบอร์โทรศัพท์</h6>
+                                    <p class="mb-0 text-secondary">092-XXX-XXXX</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 bg-dark rounded-3">
+                                    <i class="fas fa-envelope text-warning mb-2"></i>
+                                    <h6>อีเมล</h6>
+                                    <p class="mb-0 text-secondary">เชฟ@สเตฟาน.com</p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="p-3 bg-dark rounded-3">
+                                    <i class="fas fa-map-marker-alt text-warning mb-2"></i>
+                                    <h6>พิกัดร้าน</h6>
+                                    <p class="mb-0 text-secondary">เทคนิคหาดใหญ่</p>
+                                    <div class="mt-3 bg-secondary rounded" style="height: 150px; display:flex; align-items:center; justify-content:center;">
+                                        [ จำลองหน้าแผนที่ Google Map ]
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="privacy" class="page-content">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5" style="font-family: 'Playfair Display', serif;">House Rules</h2>
+                <p class="text-secondary">ระเบียบปฏิบัติเพื่อความสุขของลูกค้าทุกท่าน</p>
+            </div>
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <div class="rule-box">
+                        <h4><i class="fas fa-clock text-warning me-2"></i> เวลาเปิด-ปิด</h4>
+                        <p class="text-secondary">● จันทร์-ศุกร์: 11:00 - 21:00 น.<br>● เสาร์-อาทิตย์: 10:00 - 22:00 น.</p>
+                    </div>
+                    <div class="rule-box" style="border-left-color: var(--pizza-red);">
+                        <h4><i class="fas fa-smoking-ban text-danger me-2"></i> เขตปลอดบุหรี่</h4>
+                        <p class="text-secondary">ห้ามสูบบุหรี่ภายในร้านและพื้นที่รับประทานอาหาร เพื่อรักษาสุขภาพและกลิ่นหอมของอาหาร</p>
+                    </div>
+                    <div class="rule-box">
+                        <h4><i class="fas fa-dog text-info me-2"></i> สัตว์เลี้ยง</h4>
+                        <p class="text-secondary">อนุญาตเฉพาะสัตว์เลี้ยงขนาดเล็กในโซน Outdoor เท่านั้น</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1550966841-3ee32057f744?w=800" class="img-fluid rounded-4 shadow" alt="Rules Illustration">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-overlay">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-5">
+                    <div class="menu-card-modern bg-dark">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h3><i class="fas fa-shopping-cart text-warning me-2"></i>รายการสั่งซื้อ</h3>
+                            <button class="btn-close btn-close-white" onclick="toggleCart()"></button>
+                        </div>
+                        <div id="cart-items" class="mb-4">
+                            <p class="text-secondary text-center">ไม่มีสินค้าในตะกร้า</p>
+                        </div>
+                        <hr class="border-secondary">
+                        <div class="d-flex justify-content-between mb-4">
+                            <h5>ยอดรวมทั้งหมด:</h5>
+                            <h4 id="cart-total" class="text-warning">฿0</h4>
+                        </div>
+                        <button class="btn btn-gold w-100 py-3" onclick="checkout()">ยืนยันออเดอร์</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-5 mt-auto border-top border-secondary">
+        <div class="container text-center">
+            <p class="text-secondary mb-0">© 2026 PIZZA Hat Yai</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            event.currentTarget.classList?.add('active');
+            
+          
+            const menu = document.getElementById('navMenu');
+            if(menu.classList.contains('show')) new bootstrap.Collapse(menu).hide();
+            
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        let cart = [];
+        let total = 0;
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            total += price;
+            updateCartUI();
+            alert("เพิ่ม " + name + " ลงตะกร้าแล้ว!");
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            if(cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-secondary text-center">ไม่มีสินค้าในตะกร้า</p>';
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>${item.name}</span>
+                        <span class="text-warning">฿${item.price}</span>
+                    </div>
+                `).join('');
+            }
+            cartTotal.innerText = `฿${total}`;
+        }
+
+        function toggleCart() {
+            const overlay = document.getElementById('cart-overlay');
+            overlay.style.display = (overlay.style.display === 'none' || overlay.style.display === '') ? 'block' : 'none';
+        }
+
+        function checkout() {
+            if(cart.length === 0) return alert("กรุณาเลือกอาหารก่อนครับ");
+            alert("เชฟได้รับออเดอร์แล้ว! กำลังเตรียมอบพิซซ่าร้อนๆ ให้คุณ\nยอดรวม: ฿" + total);
+            cart = []; total = 0;
+            updateCartUI();
+            toggleCart();
+        }
+    </script>
+</body>
+</html>
